@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "image-viewer": {
+      "command": "node",
+      "args": ["/Users/ian/image-viewer-mcp/dist/index.js"]
+    }
+  }
+}
