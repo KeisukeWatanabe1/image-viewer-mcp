@@ -26,7 +26,7 @@ server.tool(
                     },
                     {
                         type: "text",
-                        text: `Image: ${imageInfo.name}\nPath: ${imageInfo.path}\nSize: ${Math.round(imageInfo.size / 1024)} KB\nType: ${imageInfo.mimeType}`,
+                        text: `Image: ${imageInfo.name}\nPath: ${imageInfo.path}\nSize: ${Math.round(imageInfo.size / 1024)} KB\nType: ${imageInfo.mimeType}${imageInfo.wasResized ? `\nResized: ${imageInfo.originalDimensions?.width}x${imageInfo.originalDimensions?.height} → ${imageInfo.newDimensions?.width}x${imageInfo.newDimensions?.height}` : ''}`,
                     },
                 ],
             };
@@ -99,7 +99,12 @@ server.tool(
                             path: imageInfo.path,
                             size: imageInfo.size,
                             sizeKB: Math.round(imageInfo.size / 1024),
-                            mimeType: imageInfo.mimeType
+                            mimeType: imageInfo.mimeType,
+                            wasResized: imageInfo.wasResized,
+                            ...(imageInfo.wasResized && {
+                                originalDimensions: imageInfo.originalDimensions,
+                                newDimensions: imageInfo.newDimensions
+                            })
                         }, null, 2),
                     },
                 ],
